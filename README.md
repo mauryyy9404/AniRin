@@ -13,6 +13,7 @@
   <a href="https://github.com/mauryyy9404/AniRin/releases"><strong>Descargas oficiales</strong></a>
   · <a href="#capturas">Capturas</a>
   · <a href="#compilar-desde-el-código-fuente">Compilación</a>
+  · <a href="#aviso-de-independencia-y-derechos-de-autor">Derechos de autor</a>
 </p>
 
 ---
@@ -173,7 +174,26 @@ El aviso original y la licencia MIT No Attribution están en [LICENSE](LICENSE).
 El motor torrent tiene sus [avisos y código fuente correspondiente](app/src/main/assets/torrent-engine-licenses/SOURCE.md).
 El índice de relleno incluye su [atribución y licencia](app/src/main/assets/licenses/filler-index.txt).
 
-## Sobre el proyecto
+## Aviso de independencia y derechos de autor
 
-AniRin es un proyecto independiente que consulta servicios de catálogo y fuentes externas en
-tiempo de reproducción. La disponibilidad depende del proveedor y de la región.
+**AniRin es una aplicación independiente para Android y Android TV.** El proyecto carece de
+afiliación, patrocinio o respaldo de AniList, MyAnimeList, Simkl, los sitios que consulta o los
+titulares de las obras. Las integraciones con AniList, MyAnimeList y Simkl se usan para funciones de
+catálogo o sincronización de listas y progreso.
+
+**Fuentes de reproducción.** La aplicación reúne y presenta referencias a episodios y películas
+que ofrecen sitios de terceros. Al elegir una fuente, el reproductor accede al enlace externo.
+Las fuentes BitTorrent conectan el dispositivo con pares y pueden intercambiar partes del archivo.
+GitHub Releases distribuye el APK de la aplicación. Los episodios y películas se obtienen desde las
+fuentes externas en tiempo de uso.
+
+**Derechos y disponibilidad.** Las obras, imágenes, subtítulos, marcas y logotipos pertenecen a sus
+respectivos titulares. Que una fuente esté disponible a través de AniRin no acredita que tenga
+autorización para distribuir esa obra. Usa la aplicación con fuentes autorizadas y conforme a la
+legislación aplicable y a los términos de los servicios que consultes.
+
+**Reclamaciones.** Si eres titular de derechos o actúas en su nombre y quieres informar de una
+integración o un enlace, puedes indicar la obra, la fuente y dónde aparece en la aplicación en
+[Issues de AniRin](https://github.com/mauryyy9404/AniRin/issues). Evita incluir credenciales o datos
+personales en el reporte. Para una reclamación formal sobre material alojado en el repositorio o en
+Releases, consulta la [política de retirada por derechos de autor de GitHub](https://docs.github.com/en/site-policy/content-removal-policies/dmca-takedown-policy).
