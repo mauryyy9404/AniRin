@@ -1,0 +1,11 @@
+Episode classifications adapted from FillerLists and its sources.
+Source: https://fillerlists.com/data
+Source credits: https://fillerlists.com/credits
+License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+
+Changes: kept only episode numbers marked as filler, mapped titles to their
+AniList entries, and kept only matching filler classifications from
+Anime Filler List for One Piece and Naruto Shippuden:
+https://www.animefillerlist.com/shows/one-piece
+https://www.animefillerlist.com/shows/naruto-shippuden
+The adapted filler-index.json is available under CC BY-SA 4.0.

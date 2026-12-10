@@ -1,0 +1,32 @@
+--- a/engine-rs/crates/wt-storage/src/extent.rs
++++ b/engine-rs/crates/wt-storage/src/extent.rs
+@@ -28,5 +28,5 @@
+     while done < buf.len() {
+         let n = unsafe {
+-            libc::pread(
++            libc::pread64(
+                 fd,
+                 buf[done..].as_mut_ptr() as *mut libc::c_void,
+--- a/engine-rs/crates/wt-storage/src/sparse.rs
++++ b/engine-rs/crates/wt-storage/src/sparse.rs
+@@ -9,5 +9,5 @@
+ /// Returns `Err(Unsupported)` if the filesystem doesn't support sparse extents (EINVAL/ENOTSUP).
+ pub fn seek_data(fd: RawFd, offset: i64) -> Result<Option<i64>, Error> {
+-    let pos = unsafe { libc::lseek(fd, offset, libc::SEEK_DATA) };
++    let pos = unsafe { libc::lseek64(fd, offset, libc::SEEK_DATA) };
+     if pos >= 0 {
+         return Ok(Some(pos));
+@@ -30,5 +30,5 @@
+ /// Returns `Err(Unsupported)` if the filesystem doesn't support sparse extents.
+ pub fn seek_hole(fd: RawFd, offset: i64) -> Result<Option<i64>, Error> {
+-    let pos = unsafe { libc::lseek(fd, offset, libc::SEEK_HOLE) };
++    let pos = unsafe { libc::lseek64(fd, offset, libc::SEEK_HOLE) };
+     if pos >= 0 {
+         return Ok(Some(pos));
+@@ -54,5 +54,5 @@
+     }
+     let res = unsafe {
+-        libc::fallocate(
++        libc::fallocate64(
+             fd,
+             libc::FALLOC_FL_PUNCH_HOLE | libc::FALLOC_FL_KEEP_SIZE,

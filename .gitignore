@@ -1,0 +1,76 @@
+*.iml
+.DS_Store
+
+# Android and Gradle output
+.gradle/
+.kotlin/
+build/
+app/build/
+captures/
+.externalNativeBuild/
+.cxx/
+local.properties
+
+# Android release material
+*.apk
+*.ap_
+*.aab
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.key
+/keystore/
+/.env
+/.env.*
+!/.env.example
+keystore.properties
+publisher.properties
+/FireFrame/
+/*.m3u
+/*.m3u8
+/*.tsv
+scripts/.venv/
+
+# Local/editor state
+.idea/
+.vscode/
+
+# Generated or discarded project artifacts
+__pycache__/
+*.py[cod]
+graphify-out/
+tmp/
+# Device screenshots and uiautomator dumps taken while debugging. Hundreds of megabytes that
+# `git add -A` would happily stage, which is the accident this file exists to prevent.
+.tmp-shots/
+.tmp-diag/
+/anizen-before-seek.png
+/anizen-before-seek.xml
+/anizen-current-ui.xml
+# Ad-hoc device captures and provider diagnostics at the project root.
+/anizen-*.png
+/anizen-*.xml
+/anizen-log-tail.txt
+/bingr-*.png
+/codex-screen.png
+/codex-window.xml
+/current-*.png
+/current-*.xml
+/current-diagnostics.jsonl
+/window.xml
+worker/
+Anivexa-API-main/
+MiruroAPI-2.3.0/
+MiruroAPI-2.3.0.zip
+anilili-showcase.zip
+
+# Keep only the curated mobile and TV screenshots in showcase.
+showcase/*
+!showcase/mobile/
+showcase/mobile/*
+!showcase/mobile/*.webp
+!showcase/mobile/episodes.jpg
+!showcase/tv/
+showcase/tv/*
+!showcase/tv/*.webp
