@@ -1,7 +1,7 @@
 # Distribution security
 
-AniRin uses the application ID `com.anirin`. Android installs it separately from the previous
-`com.anizen` app, with its own local data and accounts. Future AniRin updates preserve that data
+AniRin uses the application ID `com.anirin`, with its own local data and accounts.
+Future AniRin updates preserve that data
 when they use the same application ID and signing key. Never distribute `keystore/`,
 `keystore.properties`, `local.properties`, a signing
 key or the development workspace. The certificate embedded in an APK is public; its private key
@@ -10,8 +10,6 @@ is not included. Keep a separate private backup of the signing key for future up
 The default publisher folder is `AniRin-private`, a sibling of the checkout. Keep
 `keystore.properties`, the referenced signing key and `publisher.properties` there.
 `ANIRIN_PRIVATE_DIR` can point to a different private directory.
-Gradle also recognizes the existing private folder and its previous property names, so it can
-still sign builds without moving the private key.
 
 ## Protections
 

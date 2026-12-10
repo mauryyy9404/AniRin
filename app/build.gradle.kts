@@ -21,10 +21,6 @@ val appVersionName = "1.0.1"
 val publisherDirectory = providers.gradleProperty("ANIRIN_PRIVATE_DIR")
     .orElse(providers.environmentVariable("ANIRIN_PRIVATE_DIR"))
     .orNull?.let(rootProject::file) ?: rootProject.projectDir.resolveSibling("AniRin-private")
-        .let { current ->
-            val previous = rootProject.projectDir.resolveSibling("AniZen-private")
-            if (current.isDirectory || !previous.isDirectory) current else previous
-        }
 val publisherProperties = Properties().apply {
     val file = publisherDirectory.resolve("publisher.properties")
     if (file.isFile) file.inputStream().use { load(it) }
@@ -32,7 +28,6 @@ val publisherProperties = Properties().apply {
 fun publisherValue(name: String, environmentName: String = name): String? =
     providers.gradleProperty(name).orElse(providers.environmentVariable(environmentName)).orNull
         ?: publisherProperties.getProperty(name)
-        ?: publisherProperties.getProperty(name.replace("ANIRIN_", "ANIZEN_"))
 
 // Public OAuth identifiers supplied by the publisher. Missing IDs leave the login disabled.
 fun publicOAuthId(name: String, format: Regex): String {

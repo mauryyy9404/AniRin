@@ -63,18 +63,7 @@ Capturas de AniRin Debug en un LG.
 ### Android TV y Fire TV
 
 <details>
-<summary>Ver la galería de TV de la versión anterior</summary>
-
-<table>
-  <tr>
-    <th width="50%">Inicio con control remoto</th>
-    <th width="50%">Ficha y lista de episodios</th>
-  </tr>
-  <tr>
-    <td><a href="showcase/tv/home.webp"><img src="showcase/tv/home.webp" width="100%" alt="AniRin home screen on Android TV" /></a></td>
-    <td><a href="showcase/tv/details.webp"><img src="showcase/tv/details.webp" width="100%" alt="AniRin anime details and episode list on Android TV" /></a></td>
-  </tr>
-</table>
+<summary>Ver el reproductor de TV de una compilación anterior</summary>
 
 <p align="center">
   <strong>Reproductor para control remoto</strong><br /><br />
