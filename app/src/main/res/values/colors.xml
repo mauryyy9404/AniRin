@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <!-- App window background and icon tile. -->
+    <color name="anizen_bg">#FF0B0B0F</color>
+    <color name="anizen_accent">#FF8979F2</color>
+    <color name="ic_launcher_background">#FF13141B</color>
+</resources>

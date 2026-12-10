@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+ always shows a system splash before the first frame, and by default it is the
+         launcher icon: a full-colour mark that then gave way to AppLaunchSplash's dim, filling
+         one, so every cold start showed two different logos back to back. It now shows the
+         splash's own first frame instead. -->
+    <style name="Theme.AniZen" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">@color/anizen_bg</item>
+        <item name="android:navigationBarColor">@color/anizen_bg</item>
+        <item name="android:windowBackground">@color/anizen_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowSplashScreenBackground">@color/anizen_bg</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/anizen_system_splash_wheel</item>
+    </style>
+</resources>
