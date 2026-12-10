@@ -26,15 +26,15 @@
 
         <!--
             The aliases keep their original names so existing launcher shortcuts still open.
-            Every alias uses the shared AniZen launcher artwork.
+            Every alias uses the shared AniRin launcher artwork.
         -->
         <activity-alias
-            android:name="com.anizen.IconDefault"
+            android:name="com.anirin.IconDefault"
             android:enabled="true"
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
             android:roundIcon="@mipmap/ic_launcher_round"
-            android:targetActivity="com.anizen.MainActivity">
+            android:targetActivity="com.anirin.MainActivity">
             <meta-data
                 android:name="android.app.shortcuts"
                 android:resource="@xml/shortcuts" />
@@ -44,12 +44,12 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.anizen.IconMonochrome"
+            android:name="com.anirin.IconMonochrome"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
             android:roundIcon="@mipmap/ic_launcher_round"
-            android:targetActivity="com.anizen.MainActivity">
+            android:targetActivity="com.anirin.MainActivity">
             <meta-data
                 android:name="android.app.shortcuts"
                 android:resource="@xml/shortcuts" />
@@ -59,12 +59,12 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.anizen.IconPurple"
+            android:name="com.anirin.IconPurple"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
             android:roundIcon="@mipmap/ic_launcher_round"
-            android:targetActivity="com.anizen.MainActivity">
+            android:targetActivity="com.anirin.MainActivity">
             <meta-data
                 android:name="android.app.shortcuts"
                 android:resource="@xml/shortcuts" />
@@ -74,12 +74,12 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.anizen.IconNeonGreen"
+            android:name="com.anirin.IconNeonGreen"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
             android:roundIcon="@mipmap/ic_launcher_round"
-            android:targetActivity="com.anizen.MainActivity">
+            android:targetActivity="com.anirin.MainActivity">
             <meta-data
                 android:name="android.app.shortcuts"
                 android:resource="@xml/shortcuts" />
@@ -89,12 +89,12 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.anizen.IconBloodRed"
+            android:name="com.anirin.IconBloodRed"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
             android:roundIcon="@mipmap/ic_launcher_round"
-            android:targetActivity="com.anizen.MainActivity">
+            android:targetActivity="com.anirin.MainActivity">
             <meta-data
                 android:name="android.app.shortcuts"
                 android:resource="@xml/shortcuts" />
@@ -104,12 +104,12 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.anizen.IconOceanBlue"
+            android:name="com.anirin.IconOceanBlue"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
             android:roundIcon="@mipmap/ic_launcher_round"
-            android:targetActivity="com.anizen.MainActivity">
+            android:targetActivity="com.anirin.MainActivity">
             <meta-data
                 android:name="android.app.shortcuts"
                 android:resource="@xml/shortcuts" />
@@ -119,12 +119,12 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.anizen.IconCyan"
+            android:name="com.anirin.IconCyan"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
             android:roundIcon="@mipmap/ic_launcher_round"
-            android:targetActivity="com.anizen.MainActivity">
+            android:targetActivity="com.anirin.MainActivity">
             <meta-data
                 android:name="android.app.shortcuts"
                 android:resource="@xml/shortcuts" />
@@ -134,12 +134,12 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.anizen.IconSakuraPink"
+            android:name="com.anirin.IconSakuraPink"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
             android:roundIcon="@mipmap/ic_launcher_round"
-            android:targetActivity="com.anizen.MainActivity">
+            android:targetActivity="com.anirin.MainActivity">
             <meta-data
                 android:name="android.app.shortcuts"
                 android:resource="@xml/shortcuts" />
@@ -149,12 +149,12 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.anizen.IconSunsetOrange"
+            android:name="com.anirin.IconSunsetOrange"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
             android:roundIcon="@mipmap/ic_launcher_round"
-            android:targetActivity="com.anizen.MainActivity">
+            android:targetActivity="com.anirin.MainActivity">
             <meta-data
                 android:name="android.app.shortcuts"
                 android:resource="@xml/shortcuts" />
@@ -164,12 +164,12 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.anizen.IconGold"
+            android:name="com.anirin.IconGold"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
             android:roundIcon="@mipmap/ic_launcher_round"
-            android:targetActivity="com.anizen.MainActivity">
+            android:targetActivity="com.anirin.MainActivity">
             <meta-data
                 android:name="android.app.shortcuts"
                 android:resource="@xml/shortcuts" />
@@ -179,12 +179,12 @@
             </intent-filter>
         </activity-alias>
         <activity-alias
-            android:name="com.anizen.IconEmerald"
+            android:name="com.anirin.IconEmerald"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
             android:roundIcon="@mipmap/ic_launcher_round"
-            android:targetActivity="com.anizen.MainActivity">
+            android:targetActivity="com.anirin.MainActivity">
             <meta-data
                 android:name="android.app.shortcuts"
                 android:resource="@xml/shortcuts" />

@@ -1,13 +1,17 @@
 # Distribution security
 
-Release builds keep the existing application ID and signing configuration so updates preserve
-installed data. Never distribute `keystore/`, `keystore.properties`, `local.properties`, a signing
+AniRin uses the application ID `com.anirin`. Android installs it separately from the previous
+`com.anizen` app, with its own local data and accounts. Future AniRin updates preserve that data
+when they use the same application ID and signing key. Never distribute `keystore/`,
+`keystore.properties`, `local.properties`, a signing
 key or the development workspace. The certificate embedded in an APK is public; its private key
 is not included. Keep a separate private backup of the signing key for future updates.
 
-The default publisher folder is `AniZen-private`, a sibling of the checkout. Keep
+The default publisher folder is `AniRin-private`, a sibling of the checkout. Keep
 `keystore.properties`, the referenced signing key and `publisher.properties` there.
-`ANIZEN_PRIVATE_DIR` can point to a different private directory.
+`ANIRIN_PRIVATE_DIR` can point to a different private directory.
+Gradle also recognizes the existing private folder and its previous property names, so it can
+still sign builds without moving the private key.
 
 ## Protections
 
@@ -60,7 +64,7 @@ were verified separately on the linked test installation.
 The diagnostic shortcut produced a local ZIP and opened the Android chooser.
 An initial run also restarted the main process via the reminders receiver and
 refreshed the dub index. A repeat in a fresh capture recorded no outbound
-connections attributed to AniZen during report creation or chooser display.
+connections attributed to AniRin during report creation or chooser display.
 
 The capture identifies destinations, without decrypting TLS. It covers the
 tested flows and does not enumerate every provider, redirect or BitTorrent peer.
@@ -77,11 +81,11 @@ downloads work with every identifier absent.
 
 | Gradle property or environment variable | Registration and redirect |
 | --- | --- |
-| `ANIZEN_ANILIST_CLIENT_ID` | AniList app using implicit grant, with the redirect URL `http://localhost`. |
-| `ANIZEN_MAL_CLIENT_ID` | MyAnimeList app with public Android client type and redirect URL `https://localhost`. The app uses MAL's plain PKCE challenge. |
-| `ANIZEN_SIMKL_CLIENT_ID` | Simkl AUTH V2 public client, with mobile/browser PKCE and redirect URL `com.anizen://auth/simkl`. |
-| `ANIZEN_SIMKL_DEVICE_CLIENT_ID` | Separate Simkl AUTH V2 registration of type TV, devices & command line for PIN sign-in. No redirect URL is used. |
-| `ANIZEN_DISCORD_APPLICATION_ID` | Discord public application with presence scopes enabled. Register `discord-<application-id>:/authorize/callback` and `http://127.0.0.1/discord/callback` for the browser and in-app fallback, respectively. Upload your own presence assets if you want branded artwork. |
+| `ANIRIN_ANILIST_CLIENT_ID` | AniList app using implicit grant, with the redirect URL `http://localhost`. |
+| `ANIRIN_MAL_CLIENT_ID` | MyAnimeList app with public Android client type and redirect URL `https://localhost`. The app uses MAL's plain PKCE challenge. |
+| `ANIRIN_SIMKL_CLIENT_ID` | Simkl AUTH V2 public client, with mobile/browser PKCE and redirect URL `com.anirin://auth/simkl`. |
+| `ANIRIN_SIMKL_DEVICE_CLIENT_ID` | Separate Simkl AUTH V2 registration of type TV, devices & command line for PIN sign-in. No redirect URL is used. |
+| `ANIRIN_DISCORD_APPLICATION_ID` | Discord public application with presence scopes enabled. Register `discord-<application-id>:/authorize/callback` and `http://127.0.0.1/discord/callback` for the browser and in-app fallback, respectively. Upload your own presence assets if you want branded artwork. |
 
 Use the same AniList and MyAnimeList registrations on the phone and TV for sign-in pairing, and the
 same MyAnimeList registration on both ends if you use the optional login hand-off in an encrypted
@@ -109,12 +113,12 @@ References: [AniList OAuth](https://docs.anilist.co/guide/auth/),
 After compiling the release, run from the project folder:
 
 ```powershell
-.\scripts\verify-release-apk.ps1 -Apk app/build/outputs/apk/mobile/release/AniZen.apk
-.\scripts\verify-release-apk.ps1 -Apk app/build/outputs/apk/tv/release/AniZen_tv.apk
+.\scripts\verify-release-apk.ps1 -Apk app/build/outputs/apk/mobile/release/AniRin.apk
+.\scripts\verify-release-apk.ps1 -Apk app/build/outputs/apk/tv/release/AniRin_tv.apk
 ```
 
 The PowerShell 5.1-compatible script uses the installed Android SDK and Java, verifies the signature
-against the existing AniZen release certificate and checks the release package,
+against the existing AniRin release certificate and checks the release package,
 rejects debug/test APKs and unexpected permissions, checks the compiled backup and network
 policies and private files,
 and prints APK/certificate SHA-256 fingerprints without printing certificate subject details.

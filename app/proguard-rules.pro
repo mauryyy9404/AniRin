@@ -6,11 +6,11 @@
 -keepattributes *Annotation*, InnerClasses
 -dontnote kotlinx.serialization.**
 -keepclassmembers class **$$serializer { *; }
--keepclasseswithmembers class com.anizen.data.model.** {
+-keepclasseswithmembers class com.anirin.data.model.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
--keep,includedescriptorclasses class com.anizen.data.model.**$$serializer { *; }
--keep class com.anizen.data.model.** { *; }
+-keep,includedescriptorclasses class com.anirin.data.model.**$$serializer { *; }
+-keep class com.anirin.data.model.** { *; }
 
 # OkHttp
 -dontwarn okhttp3.**
@@ -21,8 +21,8 @@
 # Only the `Secp256k1` facade is referenced from Kotlin; it reaches its JNI backend reflectively,
 # so R8 can otherwise see the implementation as unreachable and shrink it away.
 -keep class fr.acinq.secp256k1.** { *; }
--keep class com.anizen.data.announce.AnnouncementWorker { *; }
--keep class com.anizen.data.usage.UsagePingWorker { *; }
+-keep class com.anirin.data.announce.AnnouncementWorker { *; }
+-keep class com.anirin.data.usage.UsagePingWorker { *; }
 -keepclasseswithmembernames,includedescriptorclasses class * {
     native <methods>;
 }

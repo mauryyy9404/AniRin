@@ -7,7 +7,7 @@
     "malIssuedAt": 42
   },
   "file": {
-    "format": "anizen-backup",
+    "format": "anirin-backup",
     "version": 1,
     "credentials": {
       "kdf": "pbkdf2-hmac-sha256",

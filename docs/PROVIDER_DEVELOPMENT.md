@@ -8,7 +8,7 @@ diagnosticar fallas.
 
 Los proveedores en español se conectan como adaptadores nativos de Anivexa. Cada clase implementa
 `NativeSpanishProvider` en
-`app/src/main/java/com/anizen/data/remote/`:
+`app/src/main/java/com/anirin/data/remote/`:
 
 ```kotlin
 internal interface NativeSpanishProvider {

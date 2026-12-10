@@ -9,7 +9,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-    <!-- Android 9 and earlier need legacy write access for Downloads/AniZen. The max SDK keeps
+    <!-- Android 9 and earlier need legacy write access for Downloads/AniRin. The max SDK keeps
          this broad permission completely out of Android 10+'s scoped-storage path. -->
     <uses-permission
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
@@ -67,17 +67,17 @@
     <!-- The banner points straight at the PNG: Fire OS's launcher has been observed failing to
          inflate an XML <bitmap> wrapper for the banner and falling back to the small icon tile. -->
     <application
-        android:name=".AniZenApp"
+        android:name=".AniRinApp"
         android:allowBackup="false"
         android:fullBackupContent="@xml/backup_rules"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:banner="@drawable/tv_banner_art"
-        android:icon="@drawable/anizen_package_icon"
+        android:icon="@drawable/anirin_package_icon"
         android:label="@string/app_name"
         android:largeHeap="true"
-        android:roundIcon="@drawable/anizen_package_icon"
+        android:roundIcon="@drawable/anirin_package_icon"
         android:supportsRtl="true"
-        android:theme="@style/Theme.AniZen"
+        android:theme="@style/Theme.AniRin"
         android:usesCleartextTraffic="${usesCleartextTraffic}">
 
         <activity
@@ -86,7 +86,7 @@
             android:launchMode="singleTop"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode"
             android:supportsPictureInPicture="true"
-            android:theme="@style/Theme.AniZen">
+            android:theme="@style/Theme.AniRin">
             <!-- The LAUNCHER entry is per flavor: the TV manifest puts it back here unchanged, and
                  the mobile manifest hangs it on one activity-alias per app-icon colour. -->
             <intent-filter>
@@ -95,7 +95,7 @@
             </intent-filter>
             <!-- AniList's implicit OAuth flow returns its access token in the fragment of the
                  registered http://localhost redirect. This narrow callback lets a system
-                 browser hand that redirect back to AniZen when the in-app WebView cannot finish
+                 browser hand that redirect back to AniRin when the in-app WebView cannot finish
                  the security check. AuthManager still validates the one-time OAuth state. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
@@ -106,12 +106,12 @@
         </activity>
 
         <!--
-            AniZen links (anime, watch, search) are forwarded to MainActivity. See AniZenLinkActivity for why the filter is not on
+            AniRin links (anime, watch, search) are forwarded to MainActivity. See AniRinLinkActivity for why the filter is not on
             MainActivity itself. Both flavors get it, though a television has no browser to tap a
             link in: there it is reached by adb or another app.
         -->
         <activity
-            android:name=".AniZenLinkActivity"
+            android:name=".AniRinLinkActivity"
             android:excludeFromRecents="true"
             android:exported="true"
             android:noHistory="true"
@@ -121,13 +121,13 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="anizen" />
+                <data android:scheme="anirin" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="com.anizen" android:host="auth" android:path="/simkl" />
+                <data android:scheme="com.anirin" android:host="auth" android:path="/simkl" />
             </intent-filter>
         </activity>
 
@@ -169,7 +169,7 @@
             android:exported="true"
             android:noHistory="true"
             android:process=":diagnostics"
-            android:theme="@style/Theme.AniZen" />
+            android:theme="@style/Theme.AniRin" />
 
         <service
             android:name=".playback.PlaybackService"
@@ -218,7 +218,7 @@
             tools:node="merge" />
 
         <provider
-            android:name="com.anizen.ui.torrent.TorrentWorkerProvider"
+            android:name="com.anirin.ui.torrent.TorrentWorkerProvider"
             android:authorities="${applicationId}.torrentworker"
             android:exported="false"
             android:process=":torrent_worker" />

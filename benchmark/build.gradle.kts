@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.anizen.benchmark"
+    namespace = "com.anirin.benchmark"
     compileSdk = 36
     buildToolsVersion = "35.0.1"
 
@@ -21,7 +21,7 @@ android {
 
     // The app's flavors, mirrored. Without them Gradle cannot pick which of the app's variants a
     // profile is for, and generation has failed with a variant-ambiguity error since the tv/mobile
-    // split — which is how the shipped profile came to predate the `com.anizen` package entirely.
+    // split — which is how the shipped profile came to predate the `com.anirin` package entirely.
     flavorDimensions += "form"
     productFlavors {
         create("tv") { dimension = "form" }

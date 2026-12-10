@@ -1,6 +1,6 @@
 # Error codes
 
-Generated from `AniZenError` by `ErrorCatalogTest`. Do not edit by hand.
+Generated from `AniRinError` by `ErrorCatalogTest`. Do not edit by hand.
 
 Every failure the app can show carries a code. Quote it in a bug report: it is the only
 thing that survives a minified release build and can be matched against a diagnostics
@@ -127,7 +127,7 @@ error number, kept because it is more precise than anything this app invents:
 | --- | --- | --- |
 | `BAK-01` | Couldn't read that file. | Choose a file |
 | `BAK-02` | Couldn't write the export file. | Try again |
-| `BAK-03` | That isn't an AniZen backup. | Choose a file |
+| `BAK-03` | That isn't an AniRin backup. | Choose a file |
 | `BAK-04` | That isn't a MyAnimeList export file. | Choose a file |
 | `BAK-05` | No anime entries in that file. | Choose a file |
 | `BAK-06` | Nothing here can be exported. | — |
@@ -170,7 +170,7 @@ error number, kept because it is more precise than anything this app invents:
 
 | Code | What it means | Next step |
 | --- | --- | --- |
-| `DLINK-01` | That AniZen link isn't one this app understands. | — |
+| `DLINK-01` | That AniRin link isn't one this app understands. | — |
 
 ## App — `APP`
 

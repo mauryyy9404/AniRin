@@ -83,10 +83,10 @@ try {
     }
     $certificate = $Matches[1].ToLowerInvariant()
     if ($certificate -ne $ExpectedCertificate.ToLowerInvariant()) {
-        throw 'APK signer does not match the trusted AniZen release certificate'
+        throw 'APK signer does not match the trusted AniRin release certificate'
     }
     $badging = Invoke-NativeCheck -Executable $aapt -ArgumentList @('dump', 'badging', $apkPath)
-    if ($badging -notmatch "package: name='com\.anizen'") { throw 'Not an AniZen release APK' }
+    if ($badging -notmatch "package: name='com\.anirin'") { throw 'Not an AniRin release APK' }
     if ($badging.Contains('application-debuggable')) { throw 'APK permits debugging' }
     $unexpectedPermissions = @(
         'MANAGE_EXTERNAL_STORAGE', 'QUERY_ALL_PACKAGES', 'REQUEST_INSTALL_PACKAGES',

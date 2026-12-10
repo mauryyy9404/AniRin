@@ -19,6 +19,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "AniZen"
+rootProject.name = "AniRin"
 include(":app")
 include(":benchmark")

@@ -10,6 +10,6 @@
         <intent
             android:action="android.intent.action.VIEW"
             android:targetPackage="@string/shortcuts_target_package"
-            android:targetClass="com.anizen.diagnostics.ShareDiagnosticsActivity" />
+            android:targetClass="com.anirin.diagnostics.ShareDiagnosticsActivity" />
     </shortcut>
 </shortcuts>

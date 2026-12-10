@@ -1,4 +1,4 @@
-# AniZen TV pairing protocol (v1, draft)
+# AniRin TV pairing protocol (v1, draft)
 
 How a phone running the `mobile` flavor signs a `tv` install into AniList or MyAnimeList over the
 local network, without either credential touching a third party.
@@ -7,10 +7,10 @@ local network, without either credential touching a third party.
 
 | Piece | Where |
 | --- | --- |
-| Crypto, frames, handshake | `com.anizen.data.pairing` — `PairingCrypto`, `PairingFrames`, `PairingHandshake` |
+| Crypto, frames, handshake | `com.anirin.data.pairing` — `PairingCrypto`, `PairingFrames`, `PairingHandshake` |
 | Conversation and sockets | `PairingConversation`, `PairingTransport` |
 | mDNS | `PairingDiscovery` |
-| Screens and state | `com.anizen.ui.pairing` — `TvPairingScreen`, `PhonePairingScreen`, both ViewModels |
+| Screens and state | `com.anirin.ui.pairing` — `TvPairingScreen`, `PhonePairingScreen`, both ViewModels |
 | Entry points | `ProfileScreen` — "Sign in from my phone" (TV), "Link a TV" (phone) |
 
 What has **not** happened: no two-device run. Everything below is verified by unit tests and by
@@ -19,7 +19,7 @@ both flavors compiling, linting and assembling — not by a phone talking to a t
 ## Why this exists
 
 TV sign-in drives the real anilist.co login page in a WebView with a hand-written D-pad focus
-walker ([`LoginWebView.kt`](../app/src/main/java/com/anizen/ui/profile/LoginWebView.kt)). Two
+walker ([`LoginWebView.kt`](../app/src/main/java/com/anirin/ui/profile/LoginWebView.kt)). Two
 cross-origin overlays now sit in front of the form — a Cloudflare Turnstile check and a Google
 Funding Choices consent modal — and neither is navigable with a remote in practice. Viewers report
 being unable to link an account at all.
@@ -44,8 +44,8 @@ The phone is always the TCP client. The TV never dials out.
 The TV registers an NSD service while — and only while — pairing mode is open.
 
 ```
-type:  _anizen._tcp.
-name:  <device label>            e.g. "AniZen on BRAVIA-XR"
+type:  _anirin._tcp.
+name:  <device label>            e.g. "AniRin on BRAVIA-XR"
 port:  <ephemeral, OS-assigned>
 TXT:   v=1                       protocol version
        id=<8 hex chars>          session id, so a phone can dedupe re-registrations
@@ -142,10 +142,10 @@ bytes each.
 
 ```
 Z          = ECDH(d_self, Q_peer)                      // 32 bytes, identical on both sides
-transcript = "anizen-pair/1" || Qp || Qtv || Np || Ntv || svc
+transcript = "anirin-pair/1" || Qp || Qtv || Np || Ntv || svc
 PRK        = HKDF-Extract(salt = SHA256(transcript), IKM = Z)
-K_session  = HKDF-Expand(PRK, "anizen-pair/1 session", 32)
-sas_bytes  = HKDF-Expand(PRK, "anizen-pair/1 sas", 4)
+K_session  = HKDF-Expand(PRK, "anirin-pair/1 session", 32)
+sas_bytes  = HKDF-Expand(PRK, "anirin-pair/1 sas", 4)
 SAS        = (be_uint32(sas_bytes) mod 1_000_000), zero-padded to 6 digits
 ```
 
@@ -222,7 +222,7 @@ logging out on one does not disturb the other.
 
 > **Code hazard.** `AuthManager.authorizeUrl()` stashes `pendingOAuthState` in an object singleton
 > and `extractToken()` validates against it
-> ([`AuthManager.kt:51`](../app/src/main/java/com/anizen/data/auth/AuthManager.kt#L51)).
+> ([`AuthManager.kt:51`](../app/src/main/java/com/anirin/data/auth/AuthManager.kt#L51)).
 > A pairing authorization must not clobber the phone's own login state — give the pairing flow its
 > own state value instead of mutating the singleton.
 
@@ -233,7 +233,7 @@ mode and sends the derived `code_challenge` in frame 2; the phone authorizes wit
 the code; the TV performs the token exchange itself.
 
 This is *not* about hiding the verifier from the phone — MAL supports `code_challenge_method=plain`
-only ([`MalAuthManager.kt:79`](../app/src/main/java/com/anizen/data/auth/MalAuthManager.kt#L79)),
+only ([`MalAuthManager.kt:79`](../app/src/main/java/com/anirin/data/auth/MalAuthManager.kt#L79)),
 so under `plain` the challenge *is* the verifier and the phone necessarily sees it. It is about
 **independent token lifecycles**. MAL rotates the refresh token on every refresh; if both devices
 held the same pair, whichever refreshed first would silently log the other out. Exchanging on the
@@ -290,7 +290,7 @@ from `ADVERTISING` by any path, including process death — the TV must not be l
 
 Both services usually **skip the consent screen** for an already-authorized account, so the phone's
 OAuth step will often flash past in under a second.
-[`LoginWebView.kt:992`](../app/src/main/java/com/anizen/ui/profile/LoginWebView.kt#L992) already
+[`LoginWebView.kt:992`](../app/src/main/java/com/anirin/ui/profile/LoginWebView.kt#L992) already
 documents this and warns that it reads as "nothing happened" — a viewer previously reported a
 successful login as a failure for exactly this reason. The pairing UI must confirm loudly on both
 screens.

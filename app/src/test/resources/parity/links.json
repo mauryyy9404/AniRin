@@ -1,33 +1,33 @@
 {
-  "about": "anizen:// links (docs/LINKS.md). Desktop: crates/core/src/links.rs. Android reads none yet; these are the cases it must answer the same way.",
+  "about": "anirin:// links (docs/LINKS.md). Desktop: crates/core/src/links.rs. Android reads none yet; these are the cases it must answer the same way.",
   "read": [
-    { "link": "anizen://anime/154587", "page": "anime", "id": 154587 },
-    { "link": "anizen://watch/154587/3", "page": "watch", "id": 154587, "episode": 3 },
-    { "link": "anizen://watch/21/6.5?t=754.2&from=android", "page": "watch", "id": 21, "episode": 6.5, "start": 754.2 },
-    { "link": "anizen://watch/21/2?t=-5", "page": "watch", "id": 21, "episode": 2, "note": "a t that isn't positive is ignored" },
-    { "link": "anizen://search?q=black%20clover", "page": "search", "query": "black clover" },
-    { "link": "anizen://search?q=Re%3AZero+%26+friends", "page": "search", "query": "Re:Zero & friends" },
-    { "link": "  ANIZEN://anime/1/ ", "page": "anime", "id": 1 },
-    { "link": "anizen:///anime/1", "page": "anime", "id": 1 },
-    { "link": "anizen:anime/1", "page": "anime", "id": 1 }
+    { "link": "anirin://anime/154587", "page": "anime", "id": 154587 },
+    { "link": "anirin://watch/154587/3", "page": "watch", "id": 154587, "episode": 3 },
+    { "link": "anirin://watch/21/6.5?t=754.2&from=android", "page": "watch", "id": 21, "episode": 6.5, "start": 754.2 },
+    { "link": "anirin://watch/21/2?t=-5", "page": "watch", "id": 21, "episode": 2, "note": "a t that isn't positive is ignored" },
+    { "link": "anirin://search?q=black%20clover", "page": "search", "query": "black clover" },
+    { "link": "anirin://search?q=Re%3AZero+%26+friends", "page": "search", "query": "Re:Zero & friends" },
+    { "link": "  ANIRIN://anime/1/ ", "page": "anime", "id": 1 },
+    { "link": "anirin:///anime/1", "page": "anime", "id": 1 },
+    { "link": "anirin:anime/1", "page": "anime", "id": 1 }
   ],
   "refuse": [
     "",
     "https://anilist.co/anime/1",
-    "anizen://anime/",
-    "anizen://anime/abc",
-    "anizen://anime/-4",
-    "anizen://anime/1/2",
-    "anizen://watch/1",
-    "anizen://watch/1/x",
-    "anizen://search",
-    "anizen://search?q=%20",
-    "anizen://settings"
+    "anirin://anime/",
+    "anirin://anime/abc",
+    "anirin://anime/-4",
+    "anirin://anime/1/2",
+    "anirin://watch/1",
+    "anirin://watch/1/x",
+    "anirin://search",
+    "anirin://search?q=%20",
+    "anirin://settings"
   ],
   "write": [
-    { "page": "anime", "id": 7, "link": "anizen://anime/7" },
-    { "page": "watch", "id": 21, "episode": 6.5, "start": 754.9, "link": "anizen://watch/21/6.5?t=754" },
-    { "page": "watch", "id": 21, "episode": 3, "link": "anizen://watch/21/3" },
-    { "page": "search", "query": "Re:Zero & friends", "link": "anizen://search?q=Re%3AZero+%26+friends" }
+    { "page": "anime", "id": 7, "link": "anirin://anime/7" },
+    { "page": "watch", "id": 21, "episode": 6.5, "start": 754.9, "link": "anirin://watch/21/6.5?t=754" },
+    { "page": "watch", "id": 21, "episode": 3, "link": "anirin://watch/21/3" },
+    { "page": "search", "query": "Re:Zero & friends", "link": "anirin://search?q=Re%3AZero+%26+friends" }
   ]
 }

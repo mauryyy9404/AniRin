@@ -1,6 +1,6 @@
 # Torrent Player Rust engine
 
-AniZen includes the unmodified arm64-v8a libengine.so from
+AniRin includes the unmodified arm64-v8a libengine.so from
 Torrent Player v2.6.0. The corresponding source is available under
 [engine-rs in v2.6.0](https://github.com/karmugilen/torrent-player/tree/v2.6.0/engine-rs).
 The original binary is in the [v2.6.0 release APK](https://github.com/karmugilen/torrent-player/releases/tag/v2.6.0).

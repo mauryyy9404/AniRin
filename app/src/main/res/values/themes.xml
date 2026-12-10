@@ -2,17 +2,17 @@
 <resources>
     <!-- Base window theme used before Compose takes over. Edge-to-edge, dark by default.
          Kept as a framework theme; Cast UI (button + route dialogs) gets its required
-         AppCompat attributes from Theme.AniZen.MediaRouter via ContextThemeWrapper. -->
-    <style name="Theme.AniZen" parent="android:Theme.Material.NoActionBar">
-        <item name="android:statusBarColor">@color/anizen_bg</item>
-        <item name="android:navigationBarColor">@color/anizen_bg</item>
-        <item name="android:windowBackground">@drawable/launch_window_anizen</item>
+         AppCompat attributes from Theme.AniRin.MediaRouter via ContextThemeWrapper. -->
+    <style name="Theme.AniRin" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">@color/anirin_bg</item>
+        <item name="android:navigationBarColor">@color/anirin_bg</item>
+        <item name="android:windowBackground">@drawable/launch_window_anirin</item>
     </style>
 
     <!-- AppCompat-derived theme used only as a ContextThemeWrapper for the Cast
          MediaRouteButton (and the chooser dialog it opens). Inflating MediaRouteButton
          with a non-AppCompat theme crashes: "background can not be translucent: #0". -->
-    <style name="Theme.AniZen.MediaRouter" parent="Theme.AppCompat.NoActionBar">
-        <item name="android:windowBackground">@color/anizen_bg</item>
+    <style name="Theme.AniRin.MediaRouter" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/anirin_bg</item>
     </style>
 </resources>

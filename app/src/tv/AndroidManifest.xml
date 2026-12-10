@@ -11,14 +11,14 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <application
-        android:icon="@drawable/anizen_package_icon"
-        android:roundIcon="@drawable/anizen_package_icon"
+        android:icon="@drawable/anirin_package_icon"
+        android:roundIcon="@drawable/anirin_package_icon"
         tools:replace="android:icon,android:roundIcon">
 
         <!-- The launcher entry stays on MainActivity itself, exactly as before the phone flavor's
              icon colours: a pinned Fire TV tile points at this component, and moving it would drop
              every one of them. The TV icon does not follow the theme. -->
-        <activity android:name="com.anizen.MainActivity" android:icon="@drawable/tv_launcher_icon">
+        <activity android:name="com.anirin.MainActivity" android:icon="@drawable/tv_launcher_icon">
             <meta-data
                 android:name="android.app.shortcuts"
                 android:resource="@xml/shortcuts" />

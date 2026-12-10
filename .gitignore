@@ -27,6 +27,7 @@ local.properties
 keystore.properties
 publisher.properties
 /FireFrame/
+/legacy-koi.png
 /*.m3u
 /*.m3u8
 /*.tsv
@@ -45,13 +46,13 @@ tmp/
 # `git add -A` would happily stage, which is the accident this file exists to prevent.
 .tmp-shots/
 .tmp-diag/
-/anizen-before-seek.png
-/anizen-before-seek.xml
-/anizen-current-ui.xml
+/anirin-before-seek.png
+/anirin-before-seek.xml
+/anirin-current-ui.xml
 # Ad-hoc device captures and provider diagnostics at the project root.
-/anizen-*.png
-/anizen-*.xml
-/anizen-log-tail.txt
+/anirin-*.png
+/anirin-*.xml
+/anirin-log-tail.txt
 /bingr-*.png
 /codex-screen.png
 /codex-window.xml
@@ -71,6 +72,11 @@ showcase/*
 showcase/mobile/*
 !showcase/mobile/*.webp
 !showcase/mobile/episodes.jpg
+!showcase/mobile/anirin-inicio.jpg
+!showcase/mobile/anirin-buscar.jpg
+!showcase/mobile/anirin-apariencia.jpg
+!showcase/mobile/anirin-relleno.jpg
+!showcase/mobile/anirin-proveedores.jpg
 !showcase/tv/
 showcase/tv/*
 !showcase/tv/*.webp

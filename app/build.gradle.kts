@@ -15,12 +15,16 @@ val diagnosticBuildSha = providers.environmentVariable("GITHUB_SHA").orNull
     ?.take(12)
     ?.takeIf(String::isNotBlank)
     ?: "local-build"
-val appVersionCode = 97
-val appVersionName = "1.0.0"
+val appVersionCode = 98
+val appVersionName = "1.0.1"
 
-val publisherDirectory = providers.gradleProperty("ANIZEN_PRIVATE_DIR")
-    .orElse(providers.environmentVariable("ANIZEN_PRIVATE_DIR"))
-    .orNull?.let(rootProject::file) ?: rootProject.projectDir.resolveSibling("AniZen-private")
+val publisherDirectory = providers.gradleProperty("ANIRIN_PRIVATE_DIR")
+    .orElse(providers.environmentVariable("ANIRIN_PRIVATE_DIR"))
+    .orNull?.let(rootProject::file) ?: rootProject.projectDir.resolveSibling("AniRin-private")
+        .let { current ->
+            val previous = rootProject.projectDir.resolveSibling("AniZen-private")
+            if (current.isDirectory || !previous.isDirectory) current else previous
+        }
 val publisherProperties = Properties().apply {
     val file = publisherDirectory.resolve("publisher.properties")
     if (file.isFile) file.inputStream().use { load(it) }
@@ -28,6 +32,7 @@ val publisherProperties = Properties().apply {
 fun publisherValue(name: String, environmentName: String = name): String? =
     providers.gradleProperty(name).orElse(providers.environmentVariable(environmentName)).orNull
         ?: publisherProperties.getProperty(name)
+        ?: publisherProperties.getProperty(name.replace("ANIRIN_", "ANIZEN_"))
 
 // Public OAuth identifiers supplied by the publisher. Missing IDs leave the login disabled.
 fun publicOAuthId(name: String, format: Regex): String {
@@ -35,17 +40,17 @@ fun publicOAuthId(name: String, format: Regex): String {
     require(value.isEmpty() || format.matches(value)) { "Invalid public OAuth identifier: $name" }
     return value
 }
-val anilistClientId = publicOAuthId("ANIZEN_ANILIST_CLIENT_ID", Regex("[0-9]{1,20}"))
-val malClientId = publicOAuthId("ANIZEN_MAL_CLIENT_ID", Regex("[A-Za-z0-9_-]{1,128}"))
-val simklClientId = publicOAuthId("ANIZEN_SIMKL_CLIENT_ID", Regex("[A-Za-z0-9_-]{1,128}"))
-val simklDeviceClientId = publicOAuthId("ANIZEN_SIMKL_DEVICE_CLIENT_ID", Regex("[A-Za-z0-9_-]{1,128}"))
-val discordApplicationId = publicOAuthId("ANIZEN_DISCORD_APPLICATION_ID", Regex("[0-9]{1,20}"))
+val anilistClientId = publicOAuthId("ANIRIN_ANILIST_CLIENT_ID", Regex("[0-9]{1,20}"))
+val malClientId = publicOAuthId("ANIRIN_MAL_CLIENT_ID", Regex("[A-Za-z0-9_-]{1,128}"))
+val simklClientId = publicOAuthId("ANIRIN_SIMKL_CLIENT_ID", Regex("[A-Za-z0-9_-]{1,128}"))
+val simklDeviceClientId = publicOAuthId("ANIRIN_SIMKL_DEVICE_CLIENT_ID", Regex("[A-Za-z0-9_-]{1,128}"))
+val discordApplicationId = publicOAuthId("ANIRIN_DISCORD_APPLICATION_ID", Regex("[0-9]{1,20}"))
 val openSubtitlesApiKey = publisherValue("openSubtitlesApiKey", "OPEN_SUBTITLES_API_KEY").orEmpty()
 val tmdbReadToken = publisherValue("tmdbReadToken", "TMDB_READ_TOKEN").orEmpty()
-val releasesRepository = publisherValue("ANIZEN_RELEASES_REPOSITORY", "ANIZEN_RELEASES_REPOSITORY")
-    ?.trim() ?: "mauryyy9404/AniZen"
+val releasesRepository = publisherValue("ANIRIN_RELEASES_REPOSITORY", "ANIRIN_RELEASES_REPOSITORY")
+    ?.trim() ?: "mauryyy9404/AniRin"
 require(releasesRepository.isEmpty() || Regex("[A-Za-z0-9-]+/[A-Za-z0-9_.-]+").matches(releasesRepository)) {
-    "ANIZEN_RELEASES_REPOSITORY must be a GitHub owner/repository pair"
+    "ANIRIN_RELEASES_REPOSITORY must be a GitHub owner/repository pair"
 }
 
 val keystoreProperties = Properties().apply {
@@ -80,13 +85,13 @@ tasks.configureEach {
 }
 
 android {
-    namespace = "com.anizen"
+    namespace = "com.anirin"
     compileSdk = 36
     buildToolsVersion = "35.0.1"
 
     defaultConfig {
-        applicationId = "com.anizen"
-        resValue("string", "shortcuts_target_package", "com.anizen")
+        applicationId = "com.anirin"
+        resValue("string", "shortcuts_target_package", "com.anirin")
         // Fire OS 5 devices (including the 1st/2nd-gen Fire TV Sticks) report API 22.
         minSdk = 22
         targetSdk = 36
@@ -130,7 +135,7 @@ android {
             //
             // Debug builds carry the debug signing key and release builds the real one, and
             // Android will not replace an installed app with one signed by a different key. Were
-            // both to share com.anizen, putting a test build on a device that already has
+            // both to share com.anirin, putting a test build on a device that already has
             // the release would mean uninstalling it first — taking the LibraryStore history,
             // watchlist, downloads and saved tokens with it.
             //
@@ -139,7 +144,7 @@ android {
             // feature is being tested until you remember it is a different app. Test anything
             // that depends on real library data with a release build.
             applicationIdSuffix = ".debug"
-            resValue("string", "shortcuts_target_package", "com.anizen.debug")
+            resValue("string", "shortcuts_target_package", "com.anirin.debug")
             versionNameSuffix = "-debug"
         }
         release {
@@ -227,9 +232,9 @@ android {
             // Keep mobile and TV APK names distinct, with a universal APK plus ABI-specific splits.
             val formSuffix = if (flavorName == "tv") "_tv" else ""
             output.outputFileName = if (abi == null) {
-                "AniZen$buildTypeSuffix$formSuffix.apk"
+                "AniRin$buildTypeSuffix$formSuffix.apk"
             } else {
-                "AniZen$buildTypeSuffix${formSuffix}_$abi.apk"
+                "AniRin$buildTypeSuffix${formSuffix}_$abi.apk"
             }
         }
     }

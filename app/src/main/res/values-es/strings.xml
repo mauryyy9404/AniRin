@@ -2,5 +2,5 @@
     <string name="diagnostics_confirm_title">¿Compartir diagnóstico?</string>
     <string name="diagnostics_confirm_message">Se creará un informe con información técnica de la app y del dispositivo. Se ocultan las credenciales y se guarda una copia en Descargas. Tú eliges si lo compartes y con quién.</string>
     <string name="diagnostics_confirm_create">Crear informe</string>
-    <string name="diagnostics_open_profile">Abre tu perfil de AniZen y crea el informe de diagnóstico desde Ajustes.</string>
+    <string name="diagnostics_open_profile">Abre tu perfil de AniRin y crea el informe de diagnóstico desde Ajustes.</string>
 </resources>
