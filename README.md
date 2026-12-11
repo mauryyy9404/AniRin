@@ -5,7 +5,7 @@
 <h1 align="center">AniRin</h1>
 
 <p align="center">
-  <strong>Anime en Android, Android TV y Fire TV.</strong><br />
+  <strong>Anime en español latino en Android, Android TV y Fire TV.</strong><br />
   Reproductor nativo, descargas y sincronización opcional con AniList, MyAnimeList y Simkl.
 </p>
 
